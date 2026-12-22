@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTasks } from '../context/TaskContext.jsx';
 import { CATEGORIES, PRIORITIES, STATUSES } from '../data/tasks.js';
@@ -8,7 +8,16 @@ function AddTaskPage() {
   const { addTask } = useTasks();
   const navigate = useNavigate();
 
-  const [raisedPreview] = useState(() => new Date().toISOString());
+  const [raisedPreview, setRaisedPreview] = useState(() =>
+    new Date().toISOString()
+  );
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRaisedPreview(new Date().toISOString());
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
   const [formData, setFormData] = useState({
     header: '',
     description: '',
@@ -70,11 +79,18 @@ function AddTaskPage() {
               id="task-header"
               name="header"
               type="text"
+              aria-required="true"
+              aria-invalid={Boolean(errors.header)}
+              aria-describedby={errors.header ? 'err-task-header' : undefined}
               placeholder="e.g., Prepare sprint demo notes"
               value={formData.header}
               onChange={handleChange}
             />
-            {errors.header && <span className="error-text">{errors.header}</span>}
+            {errors.header && (
+              <span id="err-task-header" className="error-text" role="alert">
+                {errors.header}
+              </span>
+            )}
           </div>
 
           <div className="form-field form-full">
@@ -83,12 +99,23 @@ function AddTaskPage() {
               id="task-description"
               name="description"
               rows="4"
+              aria-required="true"
+              aria-invalid={Boolean(errors.description)}
+              aria-describedby={
+                errors.description ? 'err-task-description' : undefined
+              }
               placeholder="Add clear details about what needs to be completed..."
               value={formData.description}
               onChange={handleChange}
             />
             {errors.description && (
-              <span className="error-text">{errors.description}</span>
+              <span
+                id="err-task-description"
+                className="error-text"
+                role="alert"
+              >
+                {errors.description}
+              </span>
             )}
           </div>
 
@@ -126,11 +153,16 @@ function AddTaskPage() {
               id="task-due-date"
               name="dueDate"
               type="date"
+              aria-required="true"
+              aria-invalid={Boolean(errors.dueDate)}
+              aria-describedby={errors.dueDate ? 'err-task-due' : undefined}
               value={formData.dueDate}
               onChange={handleChange}
             />
             {errors.dueDate && (
-              <span className="error-text">{errors.dueDate}</span>
+              <span id="err-task-due" className="error-text" role="alert">
+                {errors.dueDate}
+              </span>
             )}
           </div>
 

@@ -14,7 +14,8 @@
   padding: 1.25rem 1rem;
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
 }
 
 .sidebar-backdrop {
@@ -182,17 +183,19 @@
 }
 
 .topbar {
-  height: 58px;
+  min-height: 58px;
   border-bottom: 1px solid var(--border);
   background-color: var(--bg-surface);
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0 1.75rem;
+  padding: 0.5rem 1.75rem;
 }
 
 .menu-btn {
   display: none;
+  flex-shrink: 0;
+  color: var(--text-primary);
   background: transparent;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
@@ -244,6 +247,7 @@
 .header-actions {
   display: flex;
   gap: 0.55rem;
+  flex-wrap: wrap;
 }
 
 .breadcrumb {
@@ -436,7 +440,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--bg-sidebar);
 }
@@ -588,6 +593,8 @@
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   background-color: var(--bg-surface);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .results-summary {
@@ -597,7 +604,7 @@
 
 .task-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr));
   gap: 1.1rem;
 }
 
@@ -620,6 +627,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -634,6 +642,7 @@
   font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .task-title a:hover {
@@ -643,6 +652,7 @@
 .task-desc {
   font-size: 0.84rem;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -654,6 +664,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
   padding-top: 0.55rem;
   border-top: 1px solid var(--bg-sidebar);
@@ -858,11 +869,13 @@
     bottom: 0;
     z-index: 160;
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0.22s ease;
   }
 
   .sidebar.open {
     transform: translateX(0);
+    visibility: visible;
   }
 
   .sidebar-close {

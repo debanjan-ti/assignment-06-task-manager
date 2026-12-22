@@ -6,7 +6,13 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
 
   if (!hasAccess) {
-    return <Navigate to="/access" state={{ from: location.pathname }} replace />;
+    return (
+      <Navigate
+        to="/access"
+        state={{ from: `${location.pathname}${location.search}` }}
+        replace
+      />
+    );
   }
 
   return children;

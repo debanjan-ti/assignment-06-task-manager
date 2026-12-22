@@ -14,7 +14,7 @@ function AccessGatePage() {
 
   return (
     <div className="empty-state gate-card">
-      <h1>Protected Route Locked</h1>
+      <h1>{hasAccess ? 'Demo Access Unlocked' : 'Protected Route Locked'}</h1>
       <p>
         {hasAccess
           ? 'Demo access is currently unlocked.'

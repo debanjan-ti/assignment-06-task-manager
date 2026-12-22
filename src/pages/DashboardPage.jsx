@@ -110,7 +110,14 @@ function DashboardPage() {
               <span>Completion Progress</span>
               <strong>{completionPct}%</strong>
             </div>
-            <div className="progress-track">
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={completionPct}
+              aria-label="Task completion progress"
+            >
               <div
                 className="progress-fill"
                 style={{ width: `${completionPct}%` }}
